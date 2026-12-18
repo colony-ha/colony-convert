@@ -33,3 +33,5 @@ body{isolation:isolate;overflow-x:hidden}
 .transfer-btn:hover{background:#15372b;border-color:#31bd91;box-shadow:0 0 16px #1cbd8a22}
 
 .doc-note{margin:10px 0 0;color:var(--muted,#a9a9a9);font-size:11px;line-height:1.7}
+
+.engine-status{margin:8px 0;color:#8d877b;font-size:10px;line-height:1.6}progress{width:100%;height:6px;accent-color:#d5ad57;margin:6px 0 2px;border:0;border-radius:8px}progress::-webkit-progress-bar{background:#28241d;border-radius:8px}progress::-webkit-progress-value{background:linear-gradient(90deg,#b88d3e,#efd28a);border-radius:8px}.controls select{max-width:58%;min-width:120px}
