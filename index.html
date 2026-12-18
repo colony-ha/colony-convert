@@ -65,10 +65,16 @@
           <button class="convert-btn" id="convertAudio" disabled data-i18n="audioRun">تحويل إلى WAV</button>
           <p class="message" id="audioMessage" aria-live="polite"></p>
         </article>
-        <article class="tool-card locked" data-category="video">
-          <div class="card-top"><span class="tool-icon">▶</span><span class="status soon" data-i18n="inPreparation">قيد التجهيز</span></div>
-          <h3 data-i18n="video">تحويل الفيديو</h3><p data-i18n="videoDesc">تحويل الفيديو واستخراج الصوت.</p>
-          <div class="coming"><span>MP4</span><b data-i18n="carefully">نعمل على تجهيزها بعناية</b></div>
+        <article class="tool-card active" data-category="video">
+          <div class="card-top"><span class="tool-icon">▶</span><span class="status live" data-i18n="available">متاح الآن</span></div>
+          <h3 data-i18n="video">تحويل الفيديو</h3><p data-i18n="videoDesc">حوّل الفيديوهات التي يدعمها متصفحك إلى WebM محلياً.</p>
+          <div class="dropzone" id="videoZone" tabindex="0" role="button">
+            <input type="file" id="videoFile" accept="video/*,.mp4,.webm,.mov,.m4v" hidden>
+            <span class="upload-icon">↑</span><b data-i18n="videoDrop">اسحب ملف الفيديو هنا</b><small data-i18n="videoChoose">أو اضغط لاختيار ملف</small><span class="file-name" id="videoName"></span>
+          </div>
+          <div class="controls"><label data-i18n="videoOutput">صيغة الإخراج</label><select disabled><option>WebM</option></select></div>
+          <button class="convert-btn" id="convertVideo" disabled data-i18n="videoRun">تحويل إلى WebM</button>
+          <p class="message" id="videoMessage" aria-live="polite"></p>
         </article>
       </div>
     </section>
