@@ -24,12 +24,15 @@ Responsive browser-based file tools with the COLONY black-and-gold identity. The
 - One document per conversion; maximum input size 50 MB. Conversion libraries are loaded only when needed.
 
 ### Audio
-- Convert audio files that the browser can decode to PCM WAV.
-- Uses the Web Audio API; supports up to 10 minutes and 2 channels, with a 100 MB input limit.
+- Convert audio using a lazily loaded single-thread FFmpeg.wasm engine: MP3, WAV, OGG, FLAC, AAC and M4A output.
+- Maximum input size: 100 MB; actual codecs depend on the selected FFmpeg core build.
 
 ### Video
-- Re-encode browser-playable video to WebM using MediaRecorder and a captured media stream.
-- Browser support varies; conversion is limited to 10 minutes and 100 MB.
+- Convert using FFmpeg.wasm to MP4, WebM, MOV, AVI or GIF, with high, balanced and smaller-file presets.
+- Maximum input size: 100 MB; browser memory and codec availability affect large or unusual files.
+
+### Image batches
+- Convert up to 20 images in one batch; multiple outputs are packaged into a ZIP locally.
 
 ## Smart file routing
 The app inspects file signatures and available MIME metadata. When a supported file is dropped into the wrong category, it offers a one-click move to the detected category while keeping the original File object in browser memory. It does not silently redirect the user.
