@@ -32,7 +32,7 @@
           <div class="card-top"><span class="tool-icon">▧</span></div>
           <h3 data-i18n="images">تحويل الصور</h3><p data-i18n="imagesDesc">حوّل الصور بين PNG و JPG و WebP.</p>
           <div class="dropzone" data-drop="image" tabindex="0" role="button">
-            <input type="file" id="imageFile" accept="image/*" hidden>
+            <input type="file" id="imageFile" accept="image/*" multiple hidden>
             <span class="upload-icon">↑</span><b data-i18n="dropText">اسحب الصورة إلى هنا</b><small data-i18n="orChoose">أو اضغط لاختيار ملف</small>
             <span class="file-name" id="imageName"></span>
           </div>
@@ -59,7 +59,7 @@
             <input type="file" id="audioFile" accept="audio/*,.mp3,.wav,.ogg,.m4a,.flac,.aac" hidden>
             <span class="upload-icon">↑</span><b data-i18n="audioDrop">اسحب الملف الصوتي هنا</b><small data-i18n="audioChoose">أو اضغط لاختيار ملف</small><span class="file-name" id="audioName"></span>
           </div>
-          <div class="controls"><label data-i18n="audioOutput">صيغة الإخراج</label><select disabled><option>WAV (PCM)</option></select></div>
+          <div class="controls"><label for="audioFormat" data-i18n="audioOutput">صيغة الصوت</label><select id="audioFormat"><option value="mp3">MP3</option><option value="wav">WAV</option><option value="ogg">OGG</option><option value="flac">FLAC</option><option value="aac">AAC</option><option value="m4a">M4A</option></select></div><div class="engine-status" id="audioEngine" data-i18n="engineLazy">سيتم تحميل محرك التحويل عند الطلب</div><progress id="audioProgress" max="100" value="0" hidden></progress>
           <button class="convert-btn" id="convertAudio" disabled data-i18n="audioRun">تحويل إلى WAV</button>
           <p class="message" id="audioMessage" aria-live="polite"></p>
         </article>
@@ -70,7 +70,7 @@
             <input type="file" id="videoFile" accept="video/*,.mp4,.webm,.mov,.m4v" hidden>
             <span class="upload-icon">↑</span><b data-i18n="videoDrop">اسحب ملف الفيديو هنا</b><small data-i18n="videoChoose">أو اضغط لاختيار ملف</small><span class="file-name" id="videoName"></span>
           </div>
-          <div class="controls"><label data-i18n="videoOutput">صيغة الإخراج</label><select disabled><option>WebM</option></select></div>
+          <div class="controls"><label for="videoFormat" data-i18n="videoOutput">صيغة الفيديو</label><select id="videoFormat"><option value="mp4">MP4</option><option value="webm">WebM</option><option value="mov">MOV</option><option value="avi">AVI</option><option value="gif">GIF</option></select></div><div class="controls"><label for="videoQuality" data-i18n="videoQuality">جودة الفيديو</label><select id="videoQuality"><option value="high" data-i18n="qualityHigh">عالية</option><option value="balanced" selected data-i18n="qualityBalanced">متوازنة</option><option value="small" data-i18n="qualitySmall">حجم أصغر</option></select></div><div class="engine-status" id="videoEngine" data-i18n="engineLazy">سيتم تحميل محرك التحويل عند الطلب</div><progress id="videoProgress" max="100" value="0" hidden></progress>
           <button class="convert-btn" id="convertVideo" disabled data-i18n="videoRun">تحويل إلى WebM</button>
           <p class="message" id="videoMessage" aria-live="polite"></p>
         </article>
