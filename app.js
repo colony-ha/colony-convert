@@ -120,7 +120,7 @@ async function readDocument(f,k,capturePdfPages=false){
     for(const item of c.items){const y=item.transform?.[5]??lastY;if(lastY!==null&&Math.abs(y-lastY)>3){if(current.trim())lines.push(current.trim());current=""}current+=(current?" ":"")+item.str;lastY=y}
     if(current.trim())lines.push(current.trim());
     let pageText=lines.join("\n");
-    if($("pdfOcr")?.checked&&pageText.replace(/\s/g,"").length<25){
+    if($("pdfOcr")?.checked&&(capturePdfPages||pageText.replace(/\s/g,"").length<25)){
      showPdfMessage(t("ocrLoading")+" ("+n+"/"+p.numPages+")");
      if(!ocrWorker){if(!window.Tesseract)await loadDocScript("ocr");if(!window.Tesseract)throw Error("ocr");ocrWorker=await Tesseract.createWorker("ara+eng+fra",1,{logger:()=>{}})}
      pageText=await renderPdfOcrPage(page,ocrWorker);
