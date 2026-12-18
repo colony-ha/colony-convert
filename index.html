@@ -51,6 +51,13 @@
         </article>
         <article class="tool-card active" data-category="audio">
           <div class="card-top"><span class="tool-icon">♫</span></div>
+          <h3 data-i18n="audio">تحويل الصوت</h3>
+          <div class="media-format-cloud" aria-label="MP3 WAV M4A OGG FLAC AAC"><span class="media-format mp3">MP3</span><span class="media-format wav">WAV</span><span class="media-format m4a">M4A</span><span class="media-format ogg">OGG</span><span class="media-format flac">FLAC</span><span class="media-format aac">AAC</span></div>
+          <a class="external-doc-link" href="https://www.bannerbear.com/tools/video/free-online-media-converter/" target="_blank" rel="noopener noreferrer"><strong data-i18n="audioExternalBanner">افتح محوّل الصوت المجاني</strong><span> BANNERBEAR ↗</span></a>
+          <a class="external-media-secondary" href="https://www.pyrosoft.pro/convert/" target="_blank" rel="noopener noreferrer"><strong>PyroSoft Convert ↗</strong><span data-i18n="mediaMoreAudio">خيار مجاني إضافي للصوت</span></a>
+          <small class="doc-note external-doc-warning" data-i18n="mediaLocalNote">خدمات خارجية مجانية حسب ما تعلنه مواقعها؛ تتم المعالجة داخل المتصفح ولا يُفترض رفع ملفاتك. تحقق من سياسة الخصوصية قبل استعمال ملفات حساسة.</small>
+          <div class="legacy-media-engine" aria-hidden="true">
+          <div class="card-top"><span class="tool-icon">♫</span></div>
           <h3 data-i18n="audio">تحويل الصوت</h3><p data-i18n="audioDesc">حوّل الصوت إلى MP3 وWAV وOGG وFLAC وAAC وM4A بمحرك محلي.</p>
           <div class="dropzone" id="audioZone" tabindex="0" role="button">
             <input type="file" id="audioFile" accept="audio/*,.mp3,.wav,.ogg,.m4a,.flac,.aac" hidden>
@@ -59,8 +66,16 @@
           <div class="controls"><label for="audioFormat" data-i18n="audioOutput">صيغة الصوت</label><select id="audioFormat"><option value="mp3">MP3</option><option value="wav">WAV</option><option value="ogg">OGG</option><option value="flac">FLAC</option><option value="aac">AAC</option><option value="m4a">M4A</option></select></div><div class="controls"><label for="audioQuality" data-i18n="audioQuality">جودة الصوت</label><select id="audioQuality"><option value="128k">128 kbps</option><option value="192k" selected>192 kbps</option><option value="320k">320 kbps</option></select></div><div class="engine-status" id="audioEngine" data-i18n="engineLazy">سيتم تحميل محرك التحويل عند الطلب</div><progress id="audioProgress" max="100" value="0" hidden></progress>
           <button class="convert-btn" id="convertAudio" disabled data-i18n="audioRun">تحويل إلى WAV</button>
           <p class="message" id="audioMessage" aria-live="polite"></p>
+</div>
         </article>
         <article class="tool-card active" data-category="video">
+          <div class="card-top"><span class="tool-icon">▶</span></div>
+          <h3 data-i18n="video">تحويل الفيديو</h3>
+          <div class="media-format-cloud video-format-cloud" aria-label="MP4 WEBM MOV MKV GIF AVI"><span class="media-format mp4">MP4</span><span class="media-format webm">WEBM</span><span class="media-format mov">MOV</span><span class="media-format mkv">MKV</span><span class="media-format gif">GIF</span><span class="media-format avi">AVI</span></div>
+          <a class="external-doc-link" href="https://www.bannerbear.com/tools/video/free-online-media-converter/" target="_blank" rel="noopener noreferrer"><strong data-i18n="videoExternalBanner">افتح محوّل الفيديو المجاني</strong><span> BANNERBEAR ↗</span></a>
+          <a class="external-media-secondary" href="https://www.pyrosoft.pro/convert/" target="_blank" rel="noopener noreferrer"><strong>PyroSoft Convert ↗</strong><span data-i18n="mediaMoreVideo">خيار مجاني إضافي للفيديو</span></a>
+          <small class="doc-note external-doc-warning" data-i18n="mediaLocalNote">خدمات خارجية مجانية حسب ما تعلنه مواقعها؛ تتم المعالجة داخل المتصفح ولا يُفترض رفع ملفاتك. تحقق من سياسة الخصوصية قبل استعمال ملفات حساسة.</small>
+          <div class="legacy-media-engine" aria-hidden="true">
           <div class="card-top"><span class="tool-icon">▶</span></div>
           <h3 data-i18n="video">تحويل الفيديو</h3><p data-i18n="videoDesc">حوّل الفيديو إلى MP4 وWebM وMOV وAVI أو GIF مع التحكم في الجودة.</p>
           <div class="dropzone" id="videoZone" tabindex="0" role="button">
@@ -70,6 +85,7 @@
           <div class="controls"><label for="videoFormat" data-i18n="videoOutput">صيغة الفيديو</label><select id="videoFormat"><option value="mp4">MP4</option><option value="webm">WebM</option><option value="mov">MOV</option><option value="avi">AVI</option><option value="gif">GIF</option></select></div><div class="controls"><label for="videoQuality" data-i18n="videoQuality">جودة الفيديو</label><select id="videoQuality"><option value="high" data-i18n="qualityHigh">عالية</option><option value="balanced" selected data-i18n="qualityBalanced">متوازنة</option><option value="small" data-i18n="qualitySmall">حجم أصغر</option></select></div><div class="engine-status" id="videoEngine" data-i18n="engineLazy">سيتم تحميل محرك التحويل عند الطلب</div><progress id="videoProgress" max="100" value="0" hidden></progress>
           <button class="convert-btn" id="convertVideo" disabled data-i18n="videoRun">تحويل إلى WebM</button>
           <p class="message" id="videoMessage" aria-live="polite"></p>
+</div>
         </article>
       </div>
     </section>
