@@ -18,9 +18,9 @@ Responsive browser-based file tools with the COLONY black-and-gold identity. The
 
 ### Documents
 - Convert between PDF, DOCX (Word), XLSX/XLS/CSV (Excel) and TXT.
-- SheetJS reads and writes spreadsheets; Mammoth extracts text from DOCX; docx generates DOCX files; PDF.js extracts selectable PDF text.
+- SheetJS reads and writes spreadsheets; Mammoth extracts text from DOCX; docx generates DOCX files; PDF.js extracts selectable PDF text; Tesseract.js OCR recognizes scanned/image-only PDF pages in Arabic, French and English when the OCR option is enabled.
 - PDF output is prepared in a print window so Arabic and other system fonts render using the browser; the user chooses “Save as PDF”.
-- Text and table data are carried across formats. Complex Word page layouts, spreadsheet styling, embedded images, formulas, and scanned PDF OCR are not preserved by this lightweight browser pipeline.
+- Text and table data are carried across formats. Complex Word page layouts, spreadsheet styling, embedded images, formulas, and complex layouts are not preserved by this lightweight browser pipeline. OCR extracts text from scanned PDF pages; recognition quality depends on scan clarity and language.
 - Batch-convert up to 10 documents at once (50 MB combined). Multiple non-PDF outputs are packaged into a ZIP; PDF batch output is combined in a print-ready document.
 - Conversion libraries are loaded only when needed.
 
