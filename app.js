@@ -21,7 +21,7 @@ videoDrop:"Drop your video file here",videoChoose:"or click to choose a file",vi
 };
 let lang="ar",selectedFile=null,detectedType="";const $=id=>document.getElementById(id);
 function t(key){return translations[lang][key]||key}
-function setLanguage(next){lang=next;document.documentElement.lang=lang;document.documentElement.dir=lang==="ar"?"rtl":"ltr";document.body.dir=document.documentElement.dir;document.querySelectorAll("[data-i18n]").forEach(el=>{const k=el.dataset.i18n;el.innerHTML=t(k)});if(selectedFile) $("imageMessage").textContent="";$("language").value=lang}
+function setLanguage(next){lang=next;document.documentElement.lang=lang;document.documentElement.dir=lang==="ar"?"rtl":"ltr";document.body.dir=document.documentElement.dir;document.querySelectorAll("[data-i18n]").forEach(el=>{const k=el.dataset.i18n;el.innerHTML=t(k)});["imageMessage","pdfMessage","audioMessage","videoMessage"].forEach(id=>{const el=$(id);if(el){el.textContent="";el.className="message"}});$("language").value=lang}
 $("language").addEventListener("change",e=>setLanguage(e.target.value));
 $("year").textContent=new Date().getFullYear();
 const input=$("imageFile"),zone=document.querySelector('[data-drop="image"]'),button=$("convertImage");
@@ -38,8 +38,8 @@ async function detectFileCategory(file,bytes=null){
  const head=String.fromCharCode(...b.slice(0,12));
  if(head.slice(0,5)==="%PDF-")return"pdf";
  if((b[0]===0x89&&b[1]===0x50&&b[2]===0x4e&&b[3]===0x47)||(b[0]===0xff&&b[1]===0xd8&&b[2]===0xff)||(head.slice(0,4)==="RIFF"&&head.slice(8,12)==="WEBP")||(head.slice(0,3)==="GIF")||(b[0]===0x42&&b[1]===0x4d)||mime==="image/avif"||mime==="image/heic"||mime==="image/heif")return"image";
- if((head.slice(0,4)==="RIFF"&&head.slice(8,12)==="WAVE")||head.slice(0,4)==="OggS"||head.slice(0,4)==="fLaC"||head.slice(0,3)==="ID3"||(b[0]===0xff&&(b[1]&0xe0)===0xe0)||mime.startsWith("audio/")||(head.slice(4,8)==="ftyp"&&["m4a","aac"].includes(ext)))return"audio";
- if((b[0]===0x1a&&b[1]===0x45&&b[2]===0xdf&&b[3]===0xa3)||(head.slice(4,8)==="ftyp"&&(!mime.startsWith("audio/")&&!["m4a","aac"].includes(ext)))||mime.startsWith("video/")||["mp4","webm","mov","m4v","avi","mkv"].includes(ext))return"video";
+ if((head.slice(0,4)==="RIFF"&&head.slice(8,12)==="WAVE")||(head.slice(0,4)==="OggS"&&!mime.startsWith("video/")&&ext!=="ogv")||head.slice(0,4)==="fLaC"||head.slice(0,3)==="ID3"||(b[0]===0xff&&(b[1]&0xe0)===0xe0)||mime.startsWith("audio/")||(head.slice(4,8)==="ftyp"&&["m4a","aac"].includes(ext)))return"audio";
+ if((b[0]===0x1a&&b[1]===0x45&&b[2]===0xdf&&b[3]===0xa3)||(head.slice(4,8)==="ftyp"&&(!mime.startsWith("audio/")&&!["m4a","aac"].includes(ext)))||mime.startsWith("video/")||["mp4","webm","mov","m4v","avi","mkv","ogv"].includes(ext)||mime.startsWith("video/"))return"video";
  return"unknown";
 }
 function addTransfer(el,file,label,callback){
