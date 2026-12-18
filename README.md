@@ -21,7 +21,8 @@ Responsive browser-based file tools with the COLONY black-and-gold identity. The
 - SheetJS reads and writes spreadsheets; Mammoth extracts text from DOCX; docx generates DOCX files; PDF.js extracts selectable PDF text.
 - PDF output is prepared in a print window so Arabic and other system fonts render using the browser; the user chooses “Save as PDF”.
 - Text and table data are carried across formats. Complex Word page layouts, spreadsheet styling, embedded images, formulas, and scanned PDF OCR are not preserved by this lightweight browser pipeline.
-- One document per conversion; maximum input size 50 MB. Conversion libraries are loaded only when needed.
+- Batch-convert up to 10 documents at once (50 MB combined). Multiple non-PDF outputs are packaged into a ZIP; PDF batch output is combined in a print-ready document.
+- Conversion libraries are loaded only when needed.
 
 ### Audio
 - Convert audio using a lazily loaded single-thread FFmpeg.wasm engine: MP3, WAV, OGG, FLAC, AAC and M4A output.
