@@ -54,10 +54,16 @@
           <button class="convert-btn" id="convertPdf" disabled data-i18n="pdfRun">تنفيذ العملية</button>
           <p class="message" id="pdfMessage" aria-live="polite"></p>
         </article>
-        <article class="tool-card locked" data-category="audio">
-          <div class="card-top"><span class="tool-icon">♫</span><span class="status soon" data-i18n="inPreparation">قيد التجهيز</span></div>
-          <h3 data-i18n="audio">تحويل الصوت</h3><p data-i18n="audioDesc">تحويل صيغ الملفات الصوتية.</p>
-          <div class="coming"><span>MP3</span><b data-i18n="carefully">نعمل على تجهيزها بعناية</b></div>
+        <article class="tool-card active" data-category="audio">
+          <div class="card-top"><span class="tool-icon">♫</span><span class="status live" data-i18n="available">متاح الآن</span></div>
+          <h3 data-i18n="audio">تحويل الصوت</h3><p data-i18n="audioDesc">حوّل الملفات الصوتية التي يدعمها متصفحك إلى WAV محلياً.</p>
+          <div class="dropzone" id="audioZone" tabindex="0" role="button">
+            <input type="file" id="audioFile" accept="audio/*,.mp3,.wav,.ogg,.m4a,.flac,.aac" hidden>
+            <span class="upload-icon">↑</span><b data-i18n="audioDrop">اسحب الملف الصوتي هنا</b><small data-i18n="audioChoose">أو اضغط لاختيار ملف</small><span class="file-name" id="audioName"></span>
+          </div>
+          <div class="controls"><label data-i18n="audioOutput">صيغة الإخراج</label><select disabled><option>WAV (PCM)</option></select></div>
+          <button class="convert-btn" id="convertAudio" disabled data-i18n="audioRun">تحويل إلى WAV</button>
+          <p class="message" id="audioMessage" aria-live="polite"></p>
         </article>
         <article class="tool-card locked" data-category="video">
           <div class="card-top"><span class="tool-icon">▶</span><span class="status soon" data-i18n="inPreparation">قيد التجهيز</span></div>
