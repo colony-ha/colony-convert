@@ -49,7 +49,7 @@ function addTransfer(el,file,label,callback){
 }
 function transferTo(file,target){
  if(target==="image"){selectFile(file);document.querySelector('[data-category="image"]').scrollIntoView({behavior:"smooth",block:"center"})}
- else if(target==="pdf"){pdfAction.value="extract";acceptPdfFiles([file]);document.querySelector('[data-category="pdf"]').scrollIntoView({behavior:"smooth",block:"center"})}
+ else if(target==="pdf"||target==="document"){acceptPdfFiles([file]);document.querySelector('[data-category="document"]').scrollIntoView({behavior:"smooth",block:"center"})}
  else if(target==="audio"){setAudioFile(file);document.querySelector('[data-category="audio"]').scrollIntoView({behavior:"smooth",block:"center"})}
  else if(target==="video"){setVideoFile(file);document.querySelector('[data-category="video"]').scrollIntoView({behavior:"smooth",block:"center"})}
 }
