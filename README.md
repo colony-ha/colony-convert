@@ -13,7 +13,7 @@ Responsive browser-based file tools with the COLONY black-and-gold identity. The
 ## Current tools
 
 ### Images
-- Convert browser-decodable images to PNG, JPEG, or WebP.
+- Convert up to 20 browser-decodable images per batch to PNG, JPEG, or WebP. Multiple results are delivered as a ZIP archive.
 - Browser decoding and Canvas encoding; output MIME is checked before download.
 
 ### Documents
