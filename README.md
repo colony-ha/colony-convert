@@ -25,6 +25,7 @@ Responsive browser-based file tools with the COLONY black-and-gold identity. The
 
 ### Audio
 - Convert audio using a lazily loaded single-thread FFmpeg.wasm engine: MP3, WAV, OGG, FLAC, AAC and M4A output.
+- Selectable audio bitrate for lossy outputs (128, 192 or 320 kbps).
 - Maximum input size: 100 MB; actual codecs depend on the selected FFmpeg core build.
 
 ### Video
@@ -33,6 +34,10 @@ Responsive browser-based file tools with the COLONY black-and-gold identity. The
 
 ### Image batches
 - Convert up to 20 images in one batch; multiple outputs are packaged into a ZIP locally.
+
+## Media engine and third-party notices
+- The FFmpeg JavaScript wrapper is loaded on demand. A small same-origin `ffmpeg-worker.js` bridge is hosted by this Pages site so the browser worker remains same-origin; the single-thread FFmpeg core and WebAssembly binary are fetched from jsDelivr only when conversion is requested.
+- FFmpeg core is licensed under GPL-2.0-or-later. Review the FFmpeg and bundled codec licensing obligations before redistributing or embedding this engine in another product. See the [FFmpeg.wasm project](https://github.com/ffmpegwasm/ffmpeg.wasm) and [FFmpeg licensing](https://ffmpeg.org/legal.html).
 
 ## Smart file routing
 The app inspects file signatures and available MIME metadata. When a supported file is dropped into the wrong category, it offers a one-click move to the detected category while keeping the original File object in browser memory. It does not silently redirect the user.
