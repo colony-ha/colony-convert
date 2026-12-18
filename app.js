@@ -99,17 +99,24 @@ async function renderPdfOcrPage(pdfPage,worker){
  try{await pdfPage.render({canvasContext:ctx,viewport}).promise;const result=await worker.recognize(canvas);return result.data.text||""}
  finally{canvas.width=0;canvas.height=0}
 }
-async function readDocument(f,k){
+function canvasToJpeg(canvas,quality=.78){return new Promise((resolve,reject)=>canvas.toBlob(async blob=>{if(!blob){reject(Error("pdfImage"));return}try{resolve(new Uint8Array(await blob.arrayBuffer()))}catch(e){reject(e)}},"image/jpeg",quality))}
+async function renderPdfPageImage(page){
+ const viewport=page.getViewport({scale:1.25}),canvas=document.createElement("canvas"),ctx=canvas.getContext("2d");
+ canvas.width=Math.ceil(viewport.width);canvas.height=Math.ceil(viewport.height);
+ try{await page.render({canvasContext:ctx,viewport}).promise;return{data:await canvasToJpeg(canvas),width:canvas.width,height:canvas.height}}
+ finally{canvas.width=0;canvas.height=0}
+}
+async function readDocument(f,k,capturePdfPages=false){
  if(k==="txt"){const text=await f.text();return{text,rows:text.split(/\r?\n/).map(x=>[x])}}
  if(k==="docx"){await loadDocScript("mammoth");const r=await mammoth.extractRawText({arrayBuffer:await f.arrayBuffer()}),text=r.value||"",rows=text.split(/\r?\n/).map(line=>line.includes("\t")?line.split("\t"):[line]);return{text,rows,isTable:rows.some(row=>row.length>1)}}
  if(k==="xlsx"){await loadDocScript("xlsx");const wb=XLSX.read(await f.arrayBuffer(),{type:"array",cellDates:true}),rows=[],parts=[];wb.SheetNames.forEach(n=>{const sh=XLSX.utils.sheet_to_json(wb.Sheets[n],{header:1,raw:false,defval:""});if(parts.length)rows.push([""]);rows.push([n],...sh);parts.push(n+"\n"+sh.map(r=>r.join("\t")).join("\n"))});return{text:parts.join("\n\n"),rows,isTable:true}}
  if(k==="pdf"){
   if(!window.pdfjsLib)throw Error("pdfjs");
   pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js";
-  const p=await pdfjsLib.getDocument({data:new Uint8Array(await f.arrayBuffer())}).promise,parts=[];let ocrWorker=null;
+  const p=await pdfjsLib.getDocument({data:new Uint8Array(await f.arrayBuffer())}).promise,parts=[],pageImages=[];let ocrWorker=null;
   try{
    for(let n=1;n<=p.numPages;n++){
-    const page=await p.getPage(n),c=await page.getTextContent(),lines=[];let lastY=null,current="";
+    const page=await p.getPage(n),c=await page.getTextContent(),lines=[];let lastY=null,current="";if(capturePdfPages){showPdfMessage(t("docWorking")+" ("+n+"/"+p.numPages+")");pageImages.push(await renderPdfPageImage(page));}
     for(const item of c.items){const y=item.transform?.[5]??lastY;if(lastY!==null&&Math.abs(y-lastY)>3){if(current.trim())lines.push(current.trim());current=""}current+=(current?" ":"")+item.str;lastY=y}
     if(current.trim())lines.push(current.trim());
     let pageText=lines.join("\n");
@@ -121,12 +128,27 @@ async function readDocument(f,k){
     parts.push(pageText);
    }
   }finally{if(ocrWorker)await ocrWorker.terminate()}
-  const text=parts.join("\n\n");return{text,rows:text.split(/\r?\n/).map(x=>[x])}
+  const text=parts.join("\n\n");return{text,rows:text.split(/\r?\n/).map(x=>[x]),pageImages,pageTexts:parts}
  }
  throw Error("unsupported")
 }
 function printAsPdf(data,title,w){if(!w)throw Error("popup");const esc=v=>String(v??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));const rows=data.rows.map(r=>"<tr>"+r.map(c=>"<td>"+esc(c)+"</td>").join("")+"</tr>").join("");w.document.write('<!doctype html><html lang="ar" dir="auto"><meta charset="utf-8"><title>'+esc(title)+'</title><style>body{font:14px Arial;padding:28px}table{border-collapse:collapse;width:100%}td{border:1px solid #aaa;padding:6px;white-space:pre-wrap}pre{white-space:pre-wrap;line-height:1.7}</style><h1>'+esc(title)+'</h1>'+(data.rows.length>1?'<table>'+rows+'</table>':'<pre>'+esc(data.text)+'</pre>')+'</html>');w.document.close();w.focus();setTimeout(()=>w.print(),500)}
-async function makeDocxBlob(data){await loadDocScript("docx");const {Document,Paragraph,Packer,Table,TableRow,TableCell}=window.docx;let children;if(data.isTable){children=[new Table({rows:data.rows.map(row=>new TableRow({children:row.map(cell=>new TableCell({children:[new Paragraph({text:String(cell??"")})]}))}))})]}else{children=(data.text||"").split(/\r?\n/).map(x=>new Paragraph({text:x||" "}))}const d=new Document({sections:[{children}]});return Packer.toBlob(d)}
+async function makeDocxBlob(data){
+ await loadDocScript("docx");
+ const {Document,Paragraph,Packer,Table,TableRow,TableCell,ImageRun}=window.docx;
+ let children=[];
+ if(data.pageImages?.length){
+  data.pageImages.forEach((img,index)=>{
+   const maxW=570,maxH=740,ratio=Math.min(maxW/img.width,maxH/img.height,1);
+   if(index)children.push(new Paragraph({text:""}));
+   children.push(new Paragraph({children:[new ImageRun({data:img.data,transformation:{width:Math.round(img.width*ratio),height:Math.round(img.height*ratio)}})]}));
+   const pageText=(data.pageTexts||[])[index]||"";
+   if(pageText.trim())children.push(...pageText.split(/\r?\n/).map(line=>new Paragraph({text:line||" "})));
+  });
+ }else if(data.isTable){children=[new Table({rows:data.rows.map(row=>new TableRow({children:row.map(cell=>new TableCell({children:[new Paragraph({text:String(cell??"")})]}))}))})]}
+ else{children=(data.text||"").split(/\r?\n/).map(x=>new Paragraph({text:x||" "}))}
+ const d=new Document({sections:[{children}]});return Packer.toBlob(d)
+}
 async function makeXlsxBlob(data,name){await loadDocScript("xlsx");const wb=XLSX.utils.book_new(),ws=XLSX.utils.aoa_to_sheet(data.rows.length?data.rows:[[""]]);XLSX.utils.book_append_sheet(wb,ws,(name||"Converted").slice(0,31));return new Blob([XLSX.write(wb,{bookType:"xlsx",type:"array"})],{type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"})}
 
 pdfButton.addEventListener("click",async()=>{
@@ -136,7 +158,7 @@ pdfButton.addEventListener("click",async()=>{
  pdfButton.disabled=true;showPdfMessage(t("docWorking"));
  try{
   const converted=[];
-  for(const item of pdfSelected){const data=await readDocument(item.file,item.type),base=item.file.name.replace(/\.[^.]+$/,"");
+  for(const item of pdfSelected){const data=await readDocument(item.file,item.type,target==="docx"&&item.type==="pdf"),base=item.file.name.replace(/\.[^.]+$/,"");
    if(target==="txt")converted.push({name:base+".txt",blob:new Blob([data.text],{type:"text/plain;charset=utf-8"})});
    else if(target==="docx")converted.push({name:base+".docx",blob:await makeDocxBlob(data)});
    else if(target==="xlsx")converted.push({name:base+".xlsx",blob:await makeXlsxBlob(data,base)});
