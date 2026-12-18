@@ -93,15 +93,11 @@ async function acceptPdfFiles(fs){
 }
 
 function downloadBlob(blob,name){const u=URL.createObjectURL(blob),a=document.createElement("a");a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),90000)}
-async function runPdfOcr(pdfPage){
- if(!window.Tesseract)await loadDocScript("ocr");
- if(!window.Tesseract)throw Error("ocr");
- const canvas=document.createElement("canvas"),viewport=pdfPage.getViewport({scale:1.8}),ctx=canvas.getContext("2d",{willReadFrequently:true});
+async function renderPdfOcrPage(pdfPage,worker){
+ const canvas=document.createElement("canvas"),viewport=pdfPage.getViewport({scale:1.65}),ctx=canvas.getContext("2d",{willReadFrequently:true});
  canvas.width=Math.ceil(viewport.width);canvas.height=Math.ceil(viewport.height);
- await pdfPage.render({canvasContext:ctx,viewport}).promise;
- let worker;
- try{worker=await Tesseract.createWorker("ara+eng+fra",1,{logger:()=>{}});const result=await worker.recognize(canvas);return result.data.text||""}
- finally{if(worker)await worker.terminate();canvas.width=0;canvas.height=0}
+ try{await pdfPage.render({canvasContext:ctx,viewport}).promise;const result=await worker.recognize(canvas);return result.data.text||""}
+ finally{canvas.width=0;canvas.height=0}
 }
 async function readDocument(f,k){
  if(k==="txt"){const text=await f.text();return{text,rows:text.split(/\r?\n/).map(x=>[x])}}
@@ -110,15 +106,21 @@ async function readDocument(f,k){
  if(k==="pdf"){
   if(!window.pdfjsLib)throw Error("pdfjs");
   pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js";
-  const p=await pdfjsLib.getDocument({data:new Uint8Array(await f.arrayBuffer())}).promise,parts=[];
-  for(let n=1;n<=p.numPages;n++){
-   const page=await p.getPage(n),c=await page.getTextContent(),lines=[];let lastY=null,current="";
-   for(const item of c.items){const y=item.transform?.[5]??lastY;if(lastY!==null&&Math.abs(y-lastY)>3){if(current.trim())lines.push(current.trim());current=""}current+=(current?" ":"")+item.str;lastY=y}
-   if(current.trim())lines.push(current.trim());
-   let pageText=lines.join("\n");
-   if($("pdfOcr")?.checked&&pageText.replace(/\s/g,"").length<25){showPdfMessage(t("ocrLoading"));pageText=await runPdfOcr(page)}
-   parts.push(pageText);
-  }
+  const p=await pdfjsLib.getDocument({data:new Uint8Array(await f.arrayBuffer())}).promise,parts=[];let ocrWorker=null;
+  try{
+   for(let n=1;n<=p.numPages;n++){
+    const page=await p.getPage(n),c=await page.getTextContent(),lines=[];let lastY=null,current="";
+    for(const item of c.items){const y=item.transform?.[5]??lastY;if(lastY!==null&&Math.abs(y-lastY)>3){if(current.trim())lines.push(current.trim());current=""}current+=(current?" ":"")+item.str;lastY=y}
+    if(current.trim())lines.push(current.trim());
+    let pageText=lines.join("\n");
+    if($("pdfOcr")?.checked&&pageText.replace(/\s/g,"").length<25){
+     showPdfMessage(t("ocrLoading")+" ("+n+"/"+p.numPages+")");
+     if(!ocrWorker){if(!window.Tesseract)await loadDocScript("ocr");if(!window.Tesseract)throw Error("ocr");ocrWorker=await Tesseract.createWorker("ara+eng+fra",1,{logger:()=>{}})}
+     pageText=await renderPdfOcrPage(page,ocrWorker);
+    }
+    parts.push(pageText);
+   }
+  }finally{if(ocrWorker)await ocrWorker.terminate()}
   const text=parts.join("\n\n");return{text,rows:text.split(/\r?\n/).map(x=>[x])}
  }
  throw Error("unsupported")
