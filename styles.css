@@ -31,3 +31,5 @@ body{isolation:isolate;overflow-x:hidden}
 
 .transfer-btn{display:inline-flex;align-items:center;justify-content:center;margin:8px 4px 0;padding:7px 11px;border:1px solid #248b70;border-radius:8px;background:#10251f;color:#9be3c2;font:600 11px inherit;font-family:inherit;cursor:pointer;transition:.2s}
 .transfer-btn:hover{background:#15372b;border-color:#31bd91;box-shadow:0 0 16px #1cbd8a22}
+
+.doc-note{margin:10px 0 0;color:var(--muted,#a9a9a9);font-size:11px;line-height:1.7}
