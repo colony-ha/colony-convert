@@ -74,3 +74,17 @@ body{isolation:isolate;overflow-x:hidden}
 .legacy-media-engine{display:none!important}
 @media(prefers-reduced-motion:reduce){.media-format,.media-format-cloud:before,.media-format-cloud:after{animation:none!important}}
 @media(max-width:700px){.media-format-cloud{min-height:165px;gap:7px}.media-format{min-width:52px;height:56px}}
+
+
+/* Animated image format badges — keep the native image converter intact */
+.image-format-cloud{position:relative;display:flex;align-items:center;justify-content:center;gap:9px;flex-wrap:wrap;min-height:190px;margin:8px 0 14px;padding:20px 12px;border:1px solid #4b3b20;border-radius:15px;background:radial-gradient(ellipse at 50% 55%,#d5ad5719,transparent 68%),linear-gradient(145deg,#17140e,#0b0b0b);overflow:hidden}
+.image-format-cloud:before,.image-format-cloud:after{content:"";position:absolute;width:175px;height:175px;border:1px solid #d5ad5725;border-radius:50%;animation:docOrbit 13s linear infinite}
+.image-format-cloud:after{width:230px;height:230px;animation-direction:reverse;animation-duration:19s}
+.image-format{position:relative;z-index:1;display:grid;place-items:center;min-width:61px;height:62px;padding:0 8px;border-radius:11px;background:linear-gradient(145deg,#252018,#111);border:1px solid #80632d;color:#f5d995;font-weight:800;font-size:12px;box-shadow:0 8px 22px #0009;animation:docFloat 3.5s ease-in-out infinite}
+.image-format:nth-child(2){animation-delay:-.6s;color:#91baff;border-color:#426aa1}
+.image-format:nth-child(3){animation-delay:-1.2s;color:#8bd9a1;border-color:#397c50}
+.image-format:nth-child(4){animation-delay:-1.8s;color:#c5a5ef;border-color:#71549b}
+.image-format:nth-child(5){animation-delay:-2.4s;color:#f0b28a;border-color:#98603d}
+.image-format:nth-child(6){animation-delay:-3s;color:#a9d8d0;border-color:#397c78}
+@media(prefers-reduced-motion:reduce){.image-format,.image-format-cloud:before,.image-format-cloud:after{animation:none!important}}
+@media(max-width:700px){.image-format-cloud{min-height:165px;gap:7px}.image-format{min-width:52px;height:56px}}
