@@ -16,12 +16,12 @@ Responsive browser-based file tools with the COLONY black-and-gold identity. The
 - Convert browser-decodable images to PNG, JPEG, or WebP.
 - Browser decoding and Canvas encoding; output MIME is checked before download.
 
-### PDF
-- Create a PDF from selected images.
-- Merge multiple PDF files.
-- Extract a selected page range from one PDF (for example `1-3`).
-- Render the first PDF page as PNG.
-- Uses pdf-lib and PDF.js loaded from jsDelivr.
+### Documents
+- Convert between PDF, DOCX (Word), XLSX/XLS/CSV (Excel) and TXT.
+- SheetJS reads and writes spreadsheets; Mammoth extracts text from DOCX; docx generates DOCX files; PDF.js extracts selectable PDF text.
+- PDF output is prepared in a print window so Arabic and other system fonts render using the browser; the user chooses “Save as PDF”.
+- Text and table data are carried across formats. Complex Word page layouts, spreadsheet styling, embedded images, formulas, and scanned PDF OCR are not preserved by this lightweight browser pipeline.
+- One document per conversion; maximum input size 50 MB. Conversion libraries are loaded only when needed.
 
 ### Audio
 - Convert audio files that the browser can decode to PCM WAV.
