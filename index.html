@@ -49,6 +49,8 @@
           </div>
           <div class="controls"><label for="pdfAction" data-i18n="docOutput">صيغة الإخراج</label><select id="pdfAction"><option value="pdf">PDF</option><option value="docx">Word (DOCX)</option><option value="xlsx">Excel (XLSX)</option><option value="txt">TXT</option></select></div>
           <p class="doc-note" data-i18n="docNote">يتم استخراج المحتوى وتحويله؛ قد يختلف التنسيق الأصلي حسب نوع الملف.</p>
+          <a class="external-doc-link" href="https://www.onlyoffice.com/online-document-converter" target="_blank" rel="noopener noreferrer">جرّب محوّل المستندات المجاني ONLYOFFICE ↗</a>
+          <small class="doc-note external-doc-warning">خدمة خارجية: الحد الأقصى 5MB، وسيتم رفع الملف إلى خوادمها للمعالجة. لا تستخدمها للوثائق الحساسة.</small>
           <label class="ocr-option"><input type="checkbox" id="pdfOcr" checked><span data-i18n="ocrLabel">استخراج النص من PDF المصوّر (OCR)</span></label><small class="doc-note" data-i18n="ocrNote">يدعم OCR العربية والفرنسية والإنجليزية، ويعمل محلياً داخل المتصفح.</small>
           <button class="convert-btn" id="convertPdf" disabled data-i18n="docRun">تحويل المستند</button>
           <p class="message" id="pdfMessage" aria-live="polite"></p>
