@@ -36,7 +36,7 @@
             <span class="upload-icon">↑</span><b data-i18n="dropText">اسحب الصورة إلى هنا</b><small data-i18n="orChoose">أو اضغط لاختيار ملف</small>
             <span class="file-name" id="imageName"></span>
           </div>
-          <div class="controls"><label for="imageFormat" data-i18n="outputFormat">صيغة الإخراج</label><select id="imageFormat"><option value="image/png">PNG</option><option value="image/jpeg">JPG</option><option value="image/webp">WebP</option></select></div>
+          <div class="controls"><label for="imageFormat" data-i18n="outputFormat">صيغة الإخراج</label><select id="imageFormat"><option value="image/png">PNG</option><option value="image/jpeg" data-ext="jpg">JPG</option><option value="image/jpeg" data-ext="jpeg">JPEG</option><option value="image/webp">WebP</option></select></div>
           <button class="convert-btn" id="convertImage" disabled data-i18n="convert">تحويل الصورة</button>
           <p class="message" id="imageMessage" aria-live="polite"></p>
         </article>
