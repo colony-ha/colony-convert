@@ -38,7 +38,7 @@ async function selectImageFiles(files){
 button.addEventListener("click",async()=>{
  if(!selectedImages.length){$("imageMessage").textContent=t("choose");return}
  button.disabled=true;$("imageMessage").className="message";$("imageMessage").textContent=t("imageProcessing");
- try{const mime=$("imageFormat").value,ext=mime==="image/jpeg"?"jpg":mime.split("/")[1],outputs=[];
+ try{const formatSelect=$("imageFormat"),mime=formatSelect.value,ext=formatSelect.selectedOptions[0]?.dataset.ext||(mime==="image/jpeg"?"jpg":mime.split("/")[1]),outputs=[];
   for(const f of selectedImages){if(await detectFileCategory(f)!=="image")throw Error("type");const bitmap=await createImageBitmap(f),canvas=document.createElement("canvas");canvas.width=bitmap.width;canvas.height=bitmap.height;const ctx=canvas.getContext("2d");if(!ctx)throw Error("canvas");ctx.drawImage(bitmap,0,0);bitmap.close();const blob=await new Promise(resolve=>canvas.toBlob(resolve,mime,mime==="image/jpeg"||mime==="image/webp"?.92:undefined));canvas.width=0;canvas.height=0;if(!blob||blob.type!==mime)throw Error("format");outputs.push({name:mediaSafeName(f.name)+"."+ext,blob})}
   if(outputs.length===1)downloadBlob(outputs[0].blob,outputs[0].name);else{await loadZip();const archive=new JSZip();outputs.forEach(x=>archive.file(x.name,x.blob));downloadBlob(await archive.generateAsync({type:"blob"}),"COLONY-CONVERT-IMAGES.zip")}
   $("imageMessage").textContent=t("done");
