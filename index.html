@@ -44,8 +44,8 @@
           <div class="card-top"><span class="tool-icon">▤</span></div>
           <h3 data-i18n="documents">المستندات</h3><p data-i18n="documentsDesc">حوّل بين PDF وWord وExcel وTXT مع معالجة ملفاتك محلياً.</p>
           <div class="dropzone" id="pdfZone" tabindex="0" role="button">
-            <input type="file" id="pdfFiles" accept=".pdf,.docx,.xlsx,.xls,.txt,.csv" hidden>
-            <span class="upload-icon">↑</span><b data-i18n="docDrop">اسحب مستند PDF أو Word أو Excel أو TXT هنا</b><small data-i18n="docChoose">أو اضغط لاختيار مستند واحد</small><span class="file-name" id="pdfNames"></span>
+            <input type="file" id="pdfFiles" accept=".pdf,.docx,.xlsx,.xls,.txt,.csv" multiple hidden>
+            <span class="upload-icon">↑</span><b data-i18n="docDrop">اسحب مستند PDF أو Word أو Excel أو TXT هنا</b><small data-i18n="docChoose">أو اضغط لاختيار مستند أو عدة مستندات</small><span class="file-name" id="pdfNames"></span>
           </div>
           <div class="controls"><label for="pdfAction" data-i18n="docOutput">صيغة الإخراج</label><select id="pdfAction"><option value="pdf">PDF</option><option value="docx">Word (DOCX)</option><option value="xlsx">Excel (XLSX)</option><option value="txt">TXT</option></select></div>
           <p class="doc-note" data-i18n="docNote">يتم استخراج المحتوى وتحويله؛ قد يختلف التنسيق الأصلي حسب نوع الملف.</p>
