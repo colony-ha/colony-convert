@@ -97,14 +97,11 @@ let ffmpegInstance=null,ffmpegLoading=null,ffmpegProgressTarget=null;
 async function getFFmpeg(){
  if(ffmpegInstance)return ffmpegInstance;if(ffmpegLoading)return ffmpegLoading;
  ffmpegLoading=(async()=>{
-  const [{FFmpeg},{toBlobURL}]=await Promise.all([
-   import("https://cdn.jsdelivr.net/npm/@ffmpeg/ffmpeg@0.12.10/dist/esm/index.js"),
-   import("https://cdn.jsdelivr.net/npm/@ffmpeg/util@0.12.2/dist/esm/index.js")
-  ]);
+  const {FFmpeg}=await import("https://cdn.jsdelivr.net/npm/@ffmpeg/ffmpeg@0.12.10/dist/esm/index.js");
   const engine=new FFmpeg();
   engine.on("progress",({progress})=>{if(ffmpegProgressTarget){const p=$(ffmpegProgressTarget);p.hidden=false;p.value=Math.max(0,Math.min(100,Math.round(progress*100)))}});
-  const base="https://cdn.jsdelivr.net/npm/@ffmpeg/core@0.12.10/dist/umd";
-  await engine.load({coreURL:await toBlobURL(base+"/ffmpeg-core.js","text/javascript"),wasmURL:await toBlobURL(base+"/ffmpeg-core.wasm","application/wasm")});
+  const base="https://cdn.jsdelivr.net/npm/@ffmpeg/core@0.12.10/dist/esm";
+  await engine.load({classWorkerURL:new URL("./ffmpeg-worker.js",location.href).href,coreURL:base+"/ffmpeg-core.js",wasmURL:base+"/ffmpeg-core.wasm"});
   ffmpegInstance=engine;return engine;
  })().catch(e=>{ffmpegLoading=null;throw e});return ffmpegLoading;
 }
