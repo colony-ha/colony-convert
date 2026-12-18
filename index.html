@@ -40,10 +40,19 @@
           <button class="convert-btn" id="convertImage" disabled data-i18n="convert">تحويل الصورة</button>
           <p class="message" id="imageMessage" aria-live="polite"></p>
         </article>
-        <article class="tool-card locked" data-category="pdf">
-          <div class="card-top"><span class="tool-icon">▤</span><span class="status soon" data-i18n="inPreparation">قيد التجهيز</span></div>
-          <h3 data-i18n="pdf">أدوات PDF</h3><p data-i18n="pdfDesc">إنشاء PDF ودمج الصفحات وتقسيمها.</p>
-          <div class="coming"><span>PDF</span><b data-i18n="carefully">نعمل على تجهيزها بعناية</b></div>
+        <article class="tool-card active" data-category="pdf">
+          <div class="card-top"><span class="tool-icon">▤</span><span class="status live" data-i18n="available">متاح الآن</span></div>
+          <h3 data-i18n="pdf">أدوات PDF</h3><p data-i18n="pdfDesc">إنشاء PDF من الصور، دمج الملفات، استخراج الصفحات وتحويل أول صفحة إلى صورة.</p>
+          <div class="dropzone" id="pdfZone" tabindex="0" role="button">
+            <input type="file" id="pdfFiles" accept="application/pdf,.pdf,image/png,image/jpeg,image/webp,.png,.jpg,.jpeg,.webp" multiple hidden>
+            <span class="upload-icon">↑</span><b data-i18n="pdfDrop">اسحب ملفات PDF أو الصور هنا</b><small data-i18n="pdfChoose">أو اضغط لاختيار ملف أو أكثر</small><span class="file-name" id="pdfNames"></span>
+          </div>
+          <div class="controls"><label for="pdfAction" data-i18n="pdfActionLabel">العملية</label><select id="pdfAction">
+            <option value="images" data-i18n="pdfImages">إنشاء PDF من الصور</option><option value="merge" data-i18n="pdfMerge">دمج ملفات PDF</option><option value="extract" data-i18n="pdfExtract">استخراج صفحات محددة</option><option value="render" data-i18n="pdfRender">تحويل الصفحة الأولى إلى PNG</option>
+          </select></div>
+          <div class="controls" id="pdfRangeRow" hidden><label for="pdfRange" data-i18n="pdfRangeLabel">الصفحات (مثال 1-3)</label><input id="pdfRange" type="text" placeholder="1-3" inputmode="numeric"></div>
+          <button class="convert-btn" id="convertPdf" disabled data-i18n="pdfRun">تنفيذ العملية</button>
+          <p class="message" id="pdfMessage" aria-live="polite"></p>
         </article>
         <article class="tool-card locked" data-category="audio">
           <div class="card-top"><span class="tool-icon">♫</span><span class="status soon" data-i18n="inPreparation">قيد التجهيز</span></div>
@@ -60,5 +69,7 @@
     <section class="how"><div><span class="eyebrow" data-i18n="privacyLabel">خصوصيتك أولاً</span><h2 data-i18n="privacyTitle">ملفاتك لا تغادر جهازك</h2></div><p data-i18n="privacyText">في الأدوات المحلية المتاحة، تتم قراءة الملف وتحويله داخل المتصفح فقط. لا نرفع ملفاتك إلى خادم ولا ننشئ حساباً لك.</p></section>
   </main>
   <footer><span>© <span id="year"></span> COLONY CONVERT</span><span>CONVERT · TRANSFORM · CREATE</span></footer>
-  <script src="app.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js" defer></script>
+  <script src="app.js" defer></script>
 </body></html>
